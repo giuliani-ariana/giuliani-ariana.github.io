@@ -1,17 +1,17 @@
 
-// test button
-
-const button = document.querySelector("#testButton");
-const message = document.querySelector("#message");
-
-button.addEventListener("click", function () {
-    message.textContent = "JavaScript is working!";
-});
 
 //  Panels for portfolio that open on click.
 //  Adapted from Codepen, "Animated Hover Disclosures" by Jhey
 //  https: codepen.io/jh3y/pen/XJWNMOO
 //  Accessed: July 22, 2026
+
+const button = document.getElementById('importedCode');
+
+// Tell the button to listen for a click and run a function
+button.addEventListener('click', () => {
+    alert('importedCode.js clicked!');
+});
+
 
 import { Pane } from 'https://esm.sh/tweakpane@4.0.4'
 
