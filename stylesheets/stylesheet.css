@@ -488,11 +488,12 @@ table caption {  /* Hides the table caption */
     transition: 0.2s ease;
 }
 
-.contact input[type="submit"]:hover {
+/* No longer neccessary as a different Submit button was used instead */
+/* .contact input[type="submit"]:hover {
     background: var(--main-accent-color);
     color: var(--main-bg-color);
     box-shadow: 0 0 1vw rgba(0, 255, 255, 0.5);
-}
+} */
 
 
 /* Mobile mode based on screen pixel width breakpoint */
@@ -534,12 +535,13 @@ table caption {  /* Hides the table caption */
         border-radius: 0%;
     }
 
-    .contact input[type="submit"] {
+    /* No longer neccessary as a different Submit button was used instead */
+    /* .contact input[type="submit"] {
         font-size: clamp(1.1rem, 1.2vw, 1.6rem);
         border: 0.5px solid var(--main-accent-color);
         padding: 1.4vw;
         border-radius: 0%;
-    }
+    } */
 }
 
 /*================================================================

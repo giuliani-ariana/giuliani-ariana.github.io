@@ -15,7 +15,7 @@
 
 <!-- Linking to the CSS files -->
 <link rel="stylesheet" href="stylesheets/stylesheet.css">
-<!-- <link rel="stylesheet" href="stylesheets/importedCode.css"> -->
+<link rel="stylesheet" href="stylesheets/importedCode.css">
 
 <!-- Installing the font JetBrains Mono (main font) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -182,9 +182,6 @@
 	<h3>Graphic Designer | UI & Digital Design</h3>
 </section>
 
-
-<button id="myButton">Click Me</button>
-
 <!--================================================================
     ABOUT
 =================================================================-->
@@ -287,11 +284,95 @@
 				<input type="text" id="subject" name="subject" placeholder="Subject" required>
 				<label for="content">Email Contents:</label>
 				<textarea id="content" name="content" placeholder="Message" required></textarea>
-				<input type="submit" value="Submit">
+				<!-- Added the type="submit" so this button can act as the way of submitting this form -->
+				<button 
+					type="submit"
+					class="cyber-btn"
+					popovertarget="submit"
+					popovertargetaction="show"
+					aria-label="Submit"
+					data-action="Submit"
+					>
+					<span class="backdrop">
+						<span class="corner"></span>
+					</span>
+					<!-- Removing the circular S from the Submit button -->
+					<!-- <kbd>S</kbd> -->
+					<span>Submit</span>
+					<div class="glitch" aria-hidden="true">
+						<span class="backdrop">
+						<span class="corner"></span>
+						</span>
+						<!-- Removing the glitch effect for the circular S -->
+						<!-- <kbd>S</kbd> -->
+						<span class="letters">
+						<span>S</span>
+						<span>u</span>
+						<span>b</span>
+						<span>m</span>
+						<span>i</span>
+						<span>t</span>
+						</span>
+					</div>
+				</button>
 			</form>
 		</div>
 	</div>
 </section>
+
+    
+
+
+    <div class="modal" popover="auto" id="submit">
+      <section class="modal__body">
+        <div class="body__backdrop">
+          <div class="backdrop">
+            <div class="version">v001.e1349837856</div>
+            <div class="corner"></div>
+          </div>
+        </div>
+        <div class="body__content">
+          <h2>
+            <span>Message Recieved</span>
+          </h2>
+          <div class="body__text">
+            <p>
+              Thank you for reaching out! Your message has been sent successfully. I will get back to you as soon as possible.
+            </p>
+          </div>
+        </div>
+      </section>
+      <div class="modal__actions">
+        <button
+          autofocus
+          aria-label="Return"
+          class="cyber-btn"
+          data-action="Return"
+          popovertarget="submit"
+          popovertargetaction="close"
+        >
+          <span class="backdrop">
+            <span class="corner"></span>
+          </span>
+          <kbd
+            ><svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M20 4v7a4 4 0 0 1-4 4H4"></path>
+              <path d="m9 10-5 5 5 5"></path></svg
+          ></kbd>
+          <span>Return</span>
+        </button>
+      </div>
+    </div>
+   
+	
 
 <!--================================================================
     FOOTER
@@ -303,7 +384,7 @@
 		<small>Website created by Ariana Giuliani</small><br>
 		<small>Last modified: <span class="italic">2026-07-02</span></small><br>
 		<small>This page is hosted on <a class="rising-highlight" href="https://pages.github.com" target="_blank" title="GitHub Pages Link">GitHub Pages</a></small>
-		<br><small><a class="subtle-link" href="test.html" target="_blank" title="Test website page">Test page</a></small>
+		<br><small><a class="subtle-link" href="test.html" title="Test website page">Test page</a></small>
 	</div>
 </section>
 
