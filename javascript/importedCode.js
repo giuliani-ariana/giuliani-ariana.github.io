@@ -90,7 +90,7 @@ popover.addEventListener("toggle", async (event) => {
       audio.slide.currentTime = 0;
       audio.slide.play();
     }, 200);
-    window.addEventListener("keydown", handleKeyPress);
+    // window.addEventListener("keydown", handleKeyPress);
     kickOff();
   } else {
     if (glitchClock !== undefined) clearTimeout(glitchClock);
@@ -102,7 +102,7 @@ popover.addEventListener("toggle", async (event) => {
     }
     glitched = false;
     await Promise.allSettled(popover.getAnimations().map((a) => a.finished));
-    window.removeEventListener("keydown", handleKeyPress);
+    // window.removeEventListener("keydown", handleKeyPress);
     delete popover.dataset.action;
   }
 });
@@ -159,3 +159,7 @@ contactForm.addEventListener("submit", async (event) => {
 
   delete submitButton.dataset.upgrading;
 });
+
+// Added these two lines so the popup happens after the email is sent
+await sendEmail();
+popover.showPopover();
