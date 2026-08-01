@@ -38,6 +38,7 @@ body {
 }
 
 /* Grid in the background */
+/* GRID ATTRIBUTION */
   body::before {
     --size: 45px;
     --line: color-mix(in srgb, var(--main-accent-color), transparent 80%);
