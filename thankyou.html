@@ -13,8 +13,7 @@
 <link rel="alternate icon" href="images/favicon.png" type="image/png">
 
 <!-- Linking to the CSS files -->
-<link rel="stylesheet" href="stylesheets/stylesheet.css">
-<link rel="stylesheet" href="stylesheets/importedCode.css">
+<link rel="stylesheet" href="stylesheets/thankyou.css">
 
 <!-- Installing the font JetBrains Mono (main font) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -148,21 +147,38 @@
 <body>
 
 <section class="thankyou">
+ 	<div class="thankyou-box">
+		<picture>
+			<source srcset="images/border-thankyou.svg" type="image/svg+xml">
+			<img src="images/border-thankyou.png" alt="Cyberpunk cyan border inspired by memory chip design">
+		</picture>
 
-    <div class="thankyou-title">
-        <h1 class="thankyou-blue-outline">Message Recieved</h1>
-    </div>
+		<div class="thankyou-text">
+			    <div class="thankyou-title">
+      		  		<h1>Message<br>Received</h1>
+    			</div>
 
-    <div class="thankyou-text">
-        <p>
-            Thank you for reaching out! Your message has been sent successfully. I will get back to you as soon as possible.
-        </p>
-    </div>
+   			 	<div class="thankyou-paragraph">
+        			<p>	
+            			Thank you for reaching out! Your message has been sent successfully. I will get back to you as soon as possible.
+        			</p>
+    			</div>
+		</div>
+	</div>
 
-    <!-- Link to return to the home page -->
-    <div class="thankyou-return-link">
-        <p><a class="rising-highlight" href="index.html" title="Home page" page">Go Back</a></small>
-    </div> 
+    <!-- Button to return to the home page -->
+	<!-- <div class="button-container">
+		<button class="return-button">
+			Return
+		</button>
+	</div> -->
+
+	<div class="button-container">
+		<a href="index.html" class="return-button">
+			Return
+		</a>
+	</div>
+
 
 </section>
 

@@ -594,37 +594,3 @@ table caption {  /* Hides the table caption */
 .project-footer-box {
     margin-top: 10vw;
 }
-
-/*================================================================
-    THANK YOU PAGE
-================================================================*/
-
-/* This is the CSS used for the Thank You page for the email form */
-.thankyou-title {
-    text-transform: uppercase;
-    margin-top: 12vw;
-}
-
-.thankyou-blue-outline {
-    color: var(--main-bg-color);
-    text-shadow:
-        -1px -1px 0 var(--main-accent-color),
-        1px -1px 0 var(--main-accent-color),
-        -1px  1px 0 var(--main-accent-color),
-        1px  1px 0 var(--main-accent-color);
-    font-size: 9.6vw;
-    font-weight: bold;
-    text-align: center;
-}
-
-.thankyou-text {
-    margin-top: 10vw;
-    margin-left: 4vw;
-    margin-right: 4vw;
-}
-
-.thankyou-return-link {
-    margin-top: 6vw;
-    margin-left: 4vw;
-    margin-right: 4vw;
-}

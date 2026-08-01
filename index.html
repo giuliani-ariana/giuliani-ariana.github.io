@@ -267,10 +267,9 @@
 		</picture>
 	
 		<div class="contact-text">
-			<!-- Old way of sending the form, which opened up a new Thank You page -->
-			<!-- <form action="https://api.web3forms.com/submit" method="post">
-				<input type="hidden" name="access_key" value="ba4d74e7-b349-4a35-a0de-3cef70bc3d44"> -->
-			<form id="contact-form">
+			<!-- Form sends the information to me via web3forms, a third party program -->
+			 <!-- This program forces the Thank You page to open in a new tab, so using target="_self" forces it to open in the same tab -->
+			<form action="https://api.web3forms.com/submit" target="_self" method="post">
 				<input type="hidden" name="access_key" value="ba4d74e7-b349-4a35-a0de-3cef70bc3d44">
 				<div class="name-row">
 					<div class="input-group">
@@ -300,15 +299,11 @@
 					<span class="backdrop">
 						<span class="corner"></span>
 					</span>
-					<!-- Removing the circular S from the Submit button -->
-					<!-- <kbd>S</kbd> -->
 					<span>Submit</span>
 					<div class="glitch" aria-hidden="true">
 						<span class="backdrop">
 						<span class="corner"></span>
 						</span>
-						<!-- Removing the glitch effect for the circular S -->
-						<!-- <kbd>S</kbd> -->
 						<span class="letters">
 						<span>S</span>
 						<span>u</span>
@@ -337,7 +332,7 @@
         </div>
         <div class="body__content">
           <h2>
-            <span>Message Recieved</span>
+            <span>Message Received</span>
           </h2>
           <div class="body__text">
             <p>
