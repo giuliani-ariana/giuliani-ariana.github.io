@@ -149,10 +149,9 @@
 <section class="thankyou">
  	<div class="thankyou-box">
 		<picture>
-			<source srcset="images/border-thankyou.svg" type="image/svg+xml">
-			<img src="images/border-thankyou.png" alt="Cyberpunk cyan border inspired by memory chip design">
+			<source media="(max-width: 430px)" srcset="images/border-thankyou-long.svg"> <!-- This image is used if the screen is smaller than the specified pixel width -->
+			<img src="images/border-thankyou.svg" alt="Cyberpunk cyan memory chip inspired border"> <!-- This image is used if the screen is larger than the specified pixel width -->
 		</picture>
-
 		<div class="thankyou-text">
 			    <div class="thankyou-title">
       		  		<h1>Message<br>Received</h1>

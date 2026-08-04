@@ -24,9 +24,14 @@ body {
 	background-color: var(--main-bg-color);
 }
 
-/* Grid in the background */
-/* GRID ATTRIBUTION */
-  body::before {
+/*  
+    Grid background adapted from Jhey Tompkins
+    Project Name: CyberPopover 2025
+    Author: Jhey Tompkins
+    Source: https://codepen.io/jh3y/pen/yyNWGNG
+    Date Retrieved: August 3, 2026
+*/  
+ body::before {
     --size: 45px;
     --line: color-mix(in srgb, var(--main-accent-color), transparent 80%);
     content: '';

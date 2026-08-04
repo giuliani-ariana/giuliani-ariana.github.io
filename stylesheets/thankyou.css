@@ -37,8 +37,13 @@ body {
 	background-color: var(--main-bg-color);
 }
 
-/* Grid in the background */
-/* GRID ATTRIBUTION */
+/*  
+    Grid background adapted from Jhey Tompkins
+    Project Name: CyberPopover 2025
+    Author: Jhey Tompkins
+    Source: https://codepen.io/jh3y/pen/yyNWGNG
+    Date Retrieved: August 3, 2026
+*/  
   body::before {
     --size: 45px;
     --line: color-mix(in srgb, var(--main-accent-color), transparent 80%);
@@ -229,7 +234,7 @@ a.subtle-link:hover {
     width: 50%;
     margin: 0 auto;
 
-    margin-top: 3vw;
+    margin-top: 2.5vw;
 }
 
 .thankyou-box img {
@@ -279,11 +284,11 @@ a.subtle-link:hover {
 
     .thankyou-paragraph p {
         font-size: clamp(0.7rem, 2.6vw, 2rem);
-        line-height: 3.5vw;
+        line-height: clamp(0.9rem, 3.5vw, 3rem);
     }
 
     .thankyou-title {
-        margin-bottom: 0.3vw;
+        margin-bottom: 1vw;
 }
 
 }
@@ -335,7 +340,7 @@ a.subtle-link:hover {
     z-index: 1;
 
     /* Gives the button some space from the Message Received block */
-    margin-top: 2vw;
+    margin-top: 1.5vw;
 }
 
 /* Normal image */
