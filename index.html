@@ -16,6 +16,15 @@
 <!-- Linking to the CSS files -->
 <link rel="stylesheet" href="stylesheets/stylesheet.css">
 <link rel="stylesheet" href="stylesheets/importedCode.css">
+<link rel="stylesheet" href="gallery/gallery.css">
+
+<!-- Linking to the JavaScript files -->
+<!-- Putting this file at the bottom of the page means that all visual assets will be loaded before the JavaScript,
+ which is necessary as the JavaScript needs certain visual elements to be loaded before it is called.
+ You can also link to JavaScript files at the start of a page, if it says 'defer' after the link. This will force
+ it to wait until all of the HTML is done loading. -->
+<script src="javascript/javascript.js" defer></script>
+<script src="gallery/gallery.js" defer></script>
 
 <!-- Installing the font JetBrains Mono (main font) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -207,48 +216,28 @@
     PORTFOLIO
 =================================================================-->
 
-<!-- Portfolio section, where I will display old projects.
- When I have chosen and compiled projects to display, I will fill in the project's information. -->
-<section class="portfolio" id="portfolio">
-	<h2>Portfolio</h2>
-	<!-- List of my past projects.
-	Clicking on the projects in the list will bring you to an individual page for each project, where I will add more information and pictures about each project. -->
-	<picture>
-    	<source srcset="images/underline-portfolio.svg" type="image/svg+xml">
-    	<img src="images/underline-portfolio.png" alt="Cyber-style cyan underline">
-	</picture>
+<!-- Portfolio section, where I will display projects I have worked on. -->
+<section class="projects" id="projects">
+	<h2>Projects</h2>
 
-	<div class="project-list">
-		<ul>
-			<li><a class="rising-highlight-visited" href="projects/project1.html" title="Learn more about Project 1">Project 1</a></li>
-			<li><a class="rising-highlight-visited" href="projects/project2.html" title="Learn more about Project 2">Project 2</a></li>
-			<li><a class="rising-highlight-visited" href="projects/project3.html" title="Learn more about Project 3">Project 3</a></li>
-		</ul>
-		<br>
-	</div>
+	<!-- Fiters for projects -->
+	<div id="filters">
+        <button data-category="All">All</button>
+        <button data-category="Game Design">Game Design</button>
+        <button data-category="Web Design">Web Design</button>
+        <button data-category="Graphic Design">Graphic Design</button>
+        <button data-category="User Interface">User Interface</button>
+    </div>
+
+    <!-- Project cards are generated with JavaScript and appear here. -->
+    <div id="gallery"></div>
+
+    <!-- Expanded project view -->
+    <div id="expanded-view" hidden>
+        <button id="close-project">Back to Projects</button>
+        <div id="project-details"></div>
+    </div>
 </section>
-
-<!-- A table with the project names and dates in it (to be filled in later). -->
-<div>
-    <table><caption>Projects and Dates of Completion</caption>
-    <tr>
-        <th>Project Name</th>
-        <th>Date</th>
-    </tr>
-    <tr>
-        <td>Project 1</td>
-        <td>Month Year</td>
-    </tr>
-    <tr>
-        <td>Project 2</td>
-        <td>Month Year</td>
-    </tr>
-    <tr>
-        <td>Project 3</td>
-        <td>Month Year</td>
-    </tr>
-    </table>
-</div>
 
 <!--================================================================
     CONTACT
@@ -398,9 +387,6 @@
 		<br><small><a class="subtle-link" href="test.html" title="Test website page">Test page</a></small>
 	</div>
 </section> 
-
-<!-- Linking to the JavaScript file. Putting this file at the bottom of the page means that all visual assets will be loaded before the JavaScript, which is necessary as the JavaScript needs certain visual elements to be loaded before it is called. -->
-<script src="javascript/javascript.js"></script>
 
 </body>
 </html>
