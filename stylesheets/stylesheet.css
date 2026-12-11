@@ -82,7 +82,7 @@ h1 {
 h2 {
     color: var(--main-text-color);
     font-family: "Poppins", "Verdana", sans-serif;
-    font-size: clamp(1rem, 5vw, 4rem);
+    font-size: clamp(1.6rem, 5vw, 3rem);
     font-weight: bold;
     text-align: left;
     text-transform: uppercase;
@@ -341,68 +341,51 @@ nav {
 }
 
 /*================================================================
-    PORTFOLIO
+    PROJECTS
 ================================================================*/
 
-/* Positioning the heading and image that acts as an underline */
-.portfolio h2 {
+/* Positioning the header */
+.projects h2 {
     margin-top: 20vw;
     margin-left: 4vw;
-    margin-bottom: -8vw;
+    margin-bottom: 1vw;
 }
 
-.portfolio img {
+/* Subtitle text under 'Projects' header */
+.projects-subtitle {
+    margin-left: 4vw;
+    margin-bottom: -6vw;
+}
+
+.projects-subtitle-small {
+    display: none;
+}
+
+/* Image underlining the project header (the neon blue line) */
+.projects-underline img {
     position: relative;
     display: block;
-    margin-left: 2vw;
+    margin-left: 4vw;
     margin-right: auto;
-    width: 75%;
+    width: 70%;
     height: auto;
-}
-
-/* List of projects with links */
-.project-list {
-    font-family: "JetBrains Mono", "Roboto Mono", "Courier New", monospace;
-    font-size: clamp(0.5rem, 2.5vw, 1.5rem);
-    line-height: 2.5;
-}
-
-/* Table of projects with project dates */
-th {    /* Header row */
-    background-color: var(--main-bg-color);
-    padding: 2vw;
-    border-bottom: 1px solid var(--main-accent-color);
-
-    color: var(--main-text-color);
-    
-    font-family: "Poppins", "Verdana", sans-serif;
-    text-transform: uppercase;
-    line-height: 2.5vw;
-}
-
-table {
-    width: 95%;
-    margin: 3vw auto;
-    border-collapse: collapse;
-
-    color: var(--main-text-color);
-    font-size: clamp(0.5rem, 2.5vw, 1.5rem);
-    font-family: "JetBrains Mono", "Roboto Mono", "Courier New", monospace;
-    line-height: 8vw;
-}
-
-td {    /* Non-header rows */
-    padding-left: 5vw;
-}
- 
-table caption {  /* Hides the table caption */
-    display: none;
+    margin-bottom: 5vw;
 }
 
 /* Mobile mode based on screen pixel width breakpoint */
 @media (max-width: 900px) {
-    .portfolio h2 {
-        font-size: clamp(1.6rem, 5vw, 3rem);
+    .projects-underline {
+        display: none;
+    }
+    
+    .projects-subtitle {
+        display: none;
+    }
+
+    .projects-subtitle-small {
+        display: block;
+        margin-bottom: 5vw;
+        margin-left: 4vw;
     }
 }
 

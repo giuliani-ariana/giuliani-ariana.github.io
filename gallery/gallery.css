@@ -1,3 +1,317 @@
-.project-card {
+/*================================================================
+    VARIABLES 
+================================================================*/
+
+/* Declaring color variables. This makes it easy to change colors in the future, and also easier to read the code. */
+:root {
+    --main-text-color: #ffffff;
+    --main-accent-color: #00ffff;
+}
+
+/*================================================================
+    FILTER BUTTONS
+================================================================*/
+
+#filters {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 30px auto 40px;
+}
+
+#filters button {
+    background-color: transparent;
+    color: white;
+    border: 1px solid white;
+    border-radius: 5px;
+    padding: 10px 20px;
+    font-family: inherit;
+    font-size: 0.8rem;
     cursor: pointer;
+    transition: 0.2s ease;
+    font-family: "Poppins", "Verdana", sans-serif;
+    font-weight: bold;
+}
+
+/* Hover style */
+#filters button:hover {
+    color: var(--main-accent-color);
+    box-shadow: 0 0 1vw rgba(0, 255, 255, 0.4);
+    border-color: var(--main-accent-color);
+}
+
+/* Selected button */
+#filters button.active {
+    color: black;
+    background-color: var(--main-accent-color);
+    border-color: var(--main-accent-color);
+    box-shadow: 0 0 1vw rgba(0, 255, 255, 0.4);
+}
+
+/*================================================================
+    GALLERY LAYOUT
+================================================================*/
+
+#gallery {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 0 20px;
+    box-sizing: border-box;
+}
+
+/* Project card positioning */
+.project-card {
+    width: 100%;
+    cursor: pointer;
+}
+
+/* Thumbnail images */
+.project-thumbnail {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    box-sizing: border-box;
+    filter:
+        drop-shadow(1px 0 0 white)
+        drop-shadow(-0.5px 0 0 white)
+        drop-shadow(0 1px 0 white)
+        drop-shadow(0 -0.5px 0 white);
+}
+
+.project-thumbnail img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    margin-top: 1vw;
+}
+
+/* Project title */
+.project-card h3 {
+    color: white;
+    font-weight: bold;
+    margin: 20px 0 10px;
+    font-size: clamp(1rem, 1.8vw, 4rem);
+    text-align: center;
+    font-family: "Poppins", "Verdana", sans-serif;
+}
+
+/* Project category and date */
+.project-info {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 1vw;
+    font-size: 0.9rem;
+    margin-top: -1.2vw;
+}
+
+.project-date {
+    color: var(--main-accent-color);
+}
+
+.project-info p {
+    margin: 0;
+    font-weight: bold;
+    font-family: "Poppins", "Verdana", sans-serif;
+    font-size: clamp(0.6rem, 0.8vw, 2rem);
+}
+
+/*================================================================
+    SCREEN SIZES LAYOUT
+================================================================*/
+
+@media (max-width: 1200px) {
+    #gallery {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    .project-card h3 {
+        font-size: clamp(1rem, 2.3vw, 4rem);
+    }
+
+    .project-info {
+        margin-top: -1.8vw;
+    }
+
+    .project-info p {
+        font-size: clamp(0.6rem, 1.1vw, 2rem);
+    }
+}
+
+@media (max-width: 900px) {
+    #gallery {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .project-card h3 {
+        font-size: clamp(1rem, 3.3vw, 4rem);
+    }
+
+    .project-info {
+        margin-top: -2.5vw;
+    }
+
+    .project-info p {
+        font-size: clamp(0.6rem, 1.7vw, 2rem);
+    }
+}
+
+/* Expanded project view on mobile, make it so the category / date and 
+'Back to Projects' button are on different lines. */
+@media (max-width: 775px) {
+    /* Expanded project view on mobile */
+    .project-header {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 20px;
+    }
+
+    /* Back to Projects button */
+    #close-project {
+        align-self: center;
+        order: -1;
+    }
+
+    #expanded-view .project-info {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    #expanded-view .project-info p {
+        margin: 0;
+    }
+}
+
+@media (max-width: 550px) {
+    #gallery {
+        grid-template-columns: 1fr;
+        max-width: 400px;
+    }
+    .project-card h3 {
+        /* font-size: clamp(1rem, 6.5vw, 1.7rem);  text doesn't shrink before image does */
+        font-size: clamp(1rem, 5vw, 1.7rem);
+    }
+
+    .project-info {
+        margin-top: -4.3vw;
+    }
+
+    .project-info p {
+        font-size: clamp(0.6rem, 3vw, 0.9rem);
+    }
+
+    .project-thumbnail img {
+        margin-top: 2vw;
+    }
+}
+
+/*================================================================
+    EXPANDED PROJECT VIEW
+================================================================*/
+
+#expanded-view {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background-color: rgba(0, 0, 0, 0.85);
+    padding: 3vw;
+    box-sizing: border-box;
+}
+
+#project-details {
+    width: 80%;
+    max-width: 1100px;
+    max-height: 85vh;
+    overflow-y: auto;
+
+    background-color: #080f0f;
+    border: 1px solid var(--main-accent-color);
+    border-radius: 12px;
+    box-shadow: 0 0 2vw rgba(0, 255, 255, 0.2);
+
+    padding: 3vw;
+    box-sizing: border-box;
+}
+
+#expanded-view[hidden] {
+    display: none;
+}
+
+#close-project {
+    background-color: transparent;
+    color: var(--main-accent-color);
+    border: 1px solid var(--main-accent-color);
+    border-radius: 5px;
+    padding: 10px 20px;
+    font-family: "Poppins", "Verdana", sans-serif;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+#close-project:hover {
+    background-color: var(--main-accent-color);
+    color: black;
+}
+
+/* Category, date, button row */
+.project-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+/* Category and date */
+#project-info {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 1vw;
+}
+
+#project-info p {
+    margin: 0;
+    font-family: "Poppins", "Verdana", sans-serif;
+    font-weight: bold;
+}
+
+#project-info p:last-child {
+    color: var(--main-accent-color);
+}
+
+/* 'Back to Projects' button */
+#close-project {
+    flex-shrink: 0;
+}
+
+/* Title of project */
+#project-content h2 {
+    text-align: center;
+    margin: 40px 0 20px;
+    padding: 0;
+}
+
+#project-content img {
+    display: block;
+    max-width: 100%;
+    max-height: 500px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    margin: 20px auto 0;
 }

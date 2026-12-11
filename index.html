@@ -176,7 +176,7 @@
 	
 		<a class="navigation" href="index.html">Home</a>
 		<a class="navigation" href="index.html#about">About</a>
-		<a class="navigation" href="index.html#portfolio">Portfolio</a>
+		<a class="navigation" href="index.html#projects">Projects</a>
 		<a class="navigation" href="index.html#contact">Contact</a>
 	</div>
 </nav>
@@ -213,16 +213,27 @@
 </section>
 
 <!--================================================================
-    PORTFOLIO
+    PROJECTS
 =================================================================-->
 
-<!-- Portfolio section, where I will display projects I have worked on. -->
+<!-- Projects section, where I will display projects I have worked on. -->
 <section class="projects" id="projects">
 	<h2>Projects</h2>
 
-	<!-- Fiters for projects -->
+	<!-- Subtitle in desktop mode, with a break halfway through. -->
+	<p class="projects-subtitle">Browse some of my latest</br>work and personal projects.</p>
+
+	<!-- Subtitle in tablet + mobile mode, with no break (all on one line). -->
+	<p class="projects-subtitle-small">Browse some of my latest work and personal projects.</p>
+
+	<picture class="projects-underline">
+    	<source srcset="images/underline-portfolio.svg" type="image/svg+xml">
+    	<img src="images/underline-portfolio.png" alt="Cyber-style cyan underline">
+	</picture>
+
+	<!-- Fiters for projects. -->
 	<div id="filters">
-        <button data-category="All">All</button>
+        <button class="active" data-category="All">All</button>
         <button data-category="Game Design">Game Design</button>
         <button data-category="Web Design">Web Design</button>
         <button data-category="Graphic Design">Graphic Design</button>
@@ -232,11 +243,21 @@
     <!-- Project cards are generated with JavaScript and appear here. -->
     <div id="gallery"></div>
 
-    <!-- Expanded project view -->
-    <div id="expanded-view" hidden>
-        <button id="close-project">Back to Projects</button>
-        <div id="project-details"></div>
-    </div>
+	<!-- Expanded project view -->
+	<div id="expanded-view" hidden>
+		<div id="project-details">
+
+			<!-- Project category + date, and close button. -->
+			<div class="project-header">
+				<div id="project-info"></div>
+				<button id="close-project">Back to Projects</button>
+			</div>
+
+			<!-- Project title, description and image -->
+			<div id="project-content"></div>
+
+		</div>
+	</div>
 </section>
 
 <!--================================================================
