@@ -193,7 +193,7 @@ function OpenProject(projectId) {
     // Adds the category and date.
     projectInfo.innerHTML = `
         <p>${selectedProject.category}</p>
-        <p>${selectedProject.startDate.slice(0, 4)} - ${selectedProject.endDate.slice(0, 4)}</p>
+        <p class="project-date">${selectedProject.startDate.slice(0, 4)} - ${selectedProject.endDate.slice(0, 4)}</p>
     `;
 
     // Adds the title, description, and project image.

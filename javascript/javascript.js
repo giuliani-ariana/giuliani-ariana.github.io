@@ -144,3 +144,5 @@ actions.addEventListener("click", (event) => {
     popover.dataset.action = event.target.dataset.action;
   }
 });
+
+console.log(jQuery);
