@@ -250,7 +250,7 @@ nav {
 
 /* Adding a gap between page title and top of page */
 .home {
-    margin-top: 12vw;
+    margin-top: 17vw;
 }
 
 /* Mobile mode based on screen pixel width breakpoint */
@@ -261,6 +261,10 @@ nav {
     
     h3 {
         font-size: 3.72vw;
+    }
+
+    .home {
+        margin-top: 12vw;
     }
 }
 
