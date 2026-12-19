@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8">
 
+<!-- This website uses the jQuery library to improve elements and simplify code. -->
+
 <!-- Viewport meta tag (tells mobile browsers to scale your website to the actual screen width, this allows for a mobile mode) -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -15,17 +17,17 @@
 
 <!-- Linking to the CSS files -->
 <link rel="stylesheet" href="stylesheets/stylesheet.css">
-<link rel="stylesheet" href="stylesheets/importedCode.css">
-<link rel="stylesheet" href="gallery/gallery.css">
+<link rel="stylesheet" href="stylesheets/contactForm.css">
+<link rel="stylesheet" href="stylesheets/gallery.css">
 
 <!-- Linking to the JavaScript files -->
 <!-- Putting this file at the bottom of the page means that all visual assets will be loaded before the JavaScript,
  which is necessary as the JavaScript needs certain visual elements to be loaded before it is called.
  You can also link to JavaScript files at the start of a page, if it says 'defer' after the link. This will force
  it to wait until all of the HTML is done loading. -->
-<script src="javascript/jquery.js" defer></script>
-<script type="module" src="javascript/javascript.js"></script>
-<script src="gallery/gallery.js" defer></script>
+<script src="scripts/jquery.js" defer></script>
+<script type="module" src="scripts/contactForm.js"></script>
+<script src="scripts/gallery.js" defer></script>
 
 <!-- Installing the font JetBrains Mono (main font) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -207,7 +209,7 @@
 		</picture>
 		
 		<div class="about-text">
-			<p>As a graphic designer with over 10 years of experience in web and interface design, I focus on creating work that is both visually compelling and easy to use. I have developed custom themes and skins for applications like Obsidian, VS Code, and Spotify, which I share for free through <a class="rising-highlight" href="https://github.com/overratedgalaxi" target="_blank" title="My GitHub page">GitHub</a> so others can use and build on them.
+			<p>As a graphic designer with over 10 years of experience in web, interface, and game design, I focus on creating work that is both visually compelling and easy to use. I have developed custom themes and skins for applications like Obsidian, VS Code, and Spotify, which I share for free through <a class="rising-highlight" href="https://github.com/overratedgalaxi" target="_blank" title="My GitHub page">GitHub</a> so others can use and build on them.
 			<br><br>I am currently studying an Arts & Science university program with a focus on graphic design courses. My work always prioritizes clarity, functionality, and communication while maintaining a strong sense of aesthetics and atmosphere.</p>
 		</div>
 	</div>
@@ -308,7 +310,6 @@
 				<button 
 					type="submit"
 					class="cyber-btn"
-
 					aria-label="Submit"
 					data-action="Submit"
 					>

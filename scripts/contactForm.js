@@ -10,7 +10,7 @@
 
 
 // Importing the external library
-import { Pane } from "https://esm.sh/tweakpane@4.0.4";
+// import { Pane } from "https://esm.sh/tweakpane@4.0.4";
 
 // Creating the config (allows users to change the theme of the page, colors
 // of the button, and whether or not audio is played)
@@ -172,5 +172,3 @@ actions.addEventListener("click", (event) => {
     popover.dataset.action = event.target.dataset.action;
   }
 });
-
-console.log(jQuery);

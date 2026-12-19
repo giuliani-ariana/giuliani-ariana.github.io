@@ -31,6 +31,7 @@ body {
     Source: https://codepen.io/jh3y/pen/yyNWGNG
     Date Retrieved: August 3, 2026
 */  
+
  body::before {
     --size: 45px;
     --line: color-mix(in srgb, var(--main-accent-color), transparent 80%);
