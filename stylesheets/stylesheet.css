@@ -613,9 +613,20 @@ nav {
 }
 
 /*================================================================
-    TYPED.JS STYLING
+    ANIMATIONS
 ================================================================*/
 
+/* Typed.js Styling */
 .last-name-cursor {
     color: var(--main-accent-color);
+}
+
+/* Styling for scroll-triggered animations */
+.fade-animation {
+    opacity: 0;
+    transition: opacity 0.8s ease;
+}
+
+.fade-animation.visible {
+    opacity: 1;
 }

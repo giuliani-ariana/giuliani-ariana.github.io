@@ -75,6 +75,9 @@ function DisplayProjects(projectList) {
         // Makes the project cards editable with CSS using the class 'project-card'.
         card.classList.add("project-card");
 
+        // Adds the class fade-animation, which makes it fade in when it is on screen.
+        card.classList.add("fade-animation");
+
         // Adds the ID from the project object to the card.
         card.dataset.id = project.id;
 
@@ -205,7 +208,11 @@ function OpenProject(projectId) {
 
     // Hides the gallery, shows the expanded view.
     gallery.hidden = true;
-    document.getElementById("expanded-view").hidden = false;
+
+    // For the selected element's expanded view, removes the 'hidden'attribute
+    // (making it visible), hides it using 'hide' so that the animation can reveal
+    // it, and fades it in.
+    $("#expanded-view").removeAttr("hidden").hide().fadeIn(200);
 }
 
 /*================================================================
@@ -215,9 +222,17 @@ function OpenProject(projectId) {
 // Function to close a project in the expanded view.
 function CloseProject() {
 
-    // Hides the 'expanded-view' div, shows the gallery.
-    document.getElementById("expanded-view").hidden = true;
-    gallery.hidden = false;
+    // Selects the HTML element with the ID 'expanded-view' using jQuery,
+    // fades the element out, and calls a function after the fade out finishes.
+    $("#expanded-view").fadeOut(200, function() {
+
+        // Selects the expanded view element with 'this' and using jQuery, adds
+        // the 'hidden' attribute (hides the expanded view element essentially).
+        $(this).attr("hidden", true);
+
+        // Shows the gallery.
+        gallery.hidden = false;
+    });
 }
 
 // Gets the location of the close project button.
