@@ -3,15 +3,18 @@
 <head>
 <meta charset="UTF-8">
 
+<!-- ATTRIBUTIONS -->
 <!-- This website uses the jQuery library to improve elements and simplify code. -->
+<!-- This website uses the Swiper library to assist with making a carousel of images in the gallery expanded view. -->
+<!-- This website uses the Typed.js library for the animation of the name being typed. -->
 
-<!-- Viewport meta tag (tells mobile browsers to scale your website to the actual screen width, this allows for a mobile mode) -->
+<!-- Viewport meta tag (tells mobile browsers to scale your website to the actual screen width, this allows for a mobile mode). -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<!-- Title of my webpage (this is what shows up when you hover over the tab) -->
+<!-- Title of my webpage (this is what shows up when you hover over the tab). -->
 <title>Ariana Giuliani | Graphic Designer</title>
 
-<!-- Icon for my webpage (small icon on the tab) -->
+<!-- Icon for my webpage (small icon on the tab). -->
 <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
 <link rel="alternate icon" href="images/favicon.png" type="image/png">
 
@@ -19,27 +22,44 @@
 <link rel="stylesheet" href="stylesheets/stylesheet.css">
 <link rel="stylesheet" href="stylesheets/contactForm.css">
 <link rel="stylesheet" href="stylesheets/gallery.css">
+<!-- Stylesheet for Swiper library (allows for image carousel for project gallery expanded view). -->
+<link rel="stylesheet" href="stylesheets/swiper-bundle.min.css">
 
 <!-- Linking to the JavaScript files -->
 <!-- Putting this file at the bottom of the page means that all visual assets will be loaded before the JavaScript,
  which is necessary as the JavaScript needs certain visual elements to be loaded before it is called.
  You can also link to JavaScript files at the start of a page, if it says 'defer' after the link. This will force
  it to wait until all of the HTML is done loading. -->
+
+ <!-- jQuery library. -->
 <script src="scripts/jquery.js" defer></script>
-<script type="module" src="scripts/contactForm.js"></script>
+
+<!-- Swiper library. -->
+<script src="scripts/swiper-bundle.min.js" defer></script>
+
+<!-- Typed.js library. -->
+<script src="scripts/typed.umd.js" defer></script>
+
+<!-- Home section JavaScript. -->
+<script src="scripts/home.js" defer></script>
+
+<!-- Gallery JavaScript. -->
 <script src="scripts/gallery.js" defer></script>
 
-<!-- Installing the font JetBrains Mono (main font) -->
+<!-- Contact form section JavaScript. -->
+<script type="module" src="scripts/contactForm.js"></script>
+
+<!-- Installing the font JetBrains Mono (main font). -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap" rel="stylesheet">
 
-<!-- Installing the font Roboto Mono (fallback font) -->
+<!-- Installing the font Roboto Mono (fallback font). -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap" rel="stylesheet">
 
-<!-- Installing the font Poppins (navigation menu font) -->
+<!-- Installing the font Poppins (navigation menu font). -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
@@ -190,7 +210,10 @@
 
 <!-- Home section, which contains my name and a tagline describing what I do. -->
 <section class="home" id="home">
-	<h1><span class="h1">ariana</span> <span class="h1-blue-outline">giuliani</span></h1>
+	<h1>
+		<span class="h1" id="first-name"></span>
+		<span class="h1-blue-outline" id="last-name"></span>
+	</h1>
 	<h3>Graphic Designer | UI & Digital Design</h3>
 </section>
 

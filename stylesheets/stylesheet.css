@@ -93,7 +93,7 @@ h2 {
 h3 {
     color: var(--main-text-color);
     font-family: "JetBrains Mono", "Roboto Mono", "Courier New", monospace;
-    font-size: 3.53vw;
+    font-size: 3.1vw;
     font-weight: 100;
     text-align: center;
     line-height: 0rem;
@@ -253,14 +253,14 @@ nav {
     margin-top: 17vw;
 }
 
+.home h1 {
+    min-height: 1.15em;
+}
+
 /* Mobile mode based on screen pixel width breakpoint */
 @media (max-width: 900px) {
     h1 {
         font-size: 10vw;
-    }
-    
-    h3 {
-        font-size: 3.72vw;
     }
 }
 
@@ -591,7 +591,6 @@ nav {
     text-transform: uppercase;
 }
 
-
 .project-text {
     margin-top: 10vw;
     margin-left: 4vw;
@@ -606,4 +605,12 @@ nav {
 
 .project-footer-box {
     margin-top: 10vw;
+}
+
+/*================================================================
+    TYPED.JS STYLING
+================================================================*/
+
+.last-name-cursor {
+    color: var(--main-accent-color);
 }
