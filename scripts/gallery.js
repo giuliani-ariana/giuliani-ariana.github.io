@@ -57,9 +57,9 @@ const projects = [
     },
     {
         id: 5,
-        title: "My Fifth Project",
+        title: "My New Project",
         category: "Graphic Design",
-        thumbnail: "images/galleryImages/test-thumbnail-5.png",
+        thumbnail: "images/galleryImages/test-thumbnail-6.png",
         images: [
             "images/galleryImages/test-image-5.jpg"
         ],

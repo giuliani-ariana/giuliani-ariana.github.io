@@ -939,3 +939,10 @@
 div.tp-dfwv {
   width: 256px;
 }
+
+/* Adding this so the mobile browser doesn't override the 'submit' button background color. */
+[aria-label='Submit'] {
+    appearance: none;
+    -webkit-appearance: none;
+    background-color: 060606;
+}
