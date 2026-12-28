@@ -340,20 +340,6 @@ sure it stays hidden until a visitor clicks on a project. */
     SWIPER STYLING
 ================================================================*/
 
-/* Making images display properly. */
-/* .swiper {
-    width: 100%;
-    height: 400px;
-}
-
-.swiper-slide img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-} */
-
-
-
 .swiper {
     position: relative;
     height: auto;
@@ -370,7 +356,7 @@ sure it stays hidden until a visitor clicks on a project. */
 .swiper-button-prev {
     width: 40px;
     height: 40px;
-    background-color: #000000;
+    background-color: #080f0f;
     border-radius: 5px;
     color: var(--main-accent-color);
     font-family: "JetBrains Mono", monospace;
@@ -378,40 +364,29 @@ sure it stays hidden until a visitor clicks on a project. */
     transition: background-color 0.2s ease;
 }
 
-
-.swiper-button-next::after,
-.swiper-button-prev::after {
-    display: none !important;
-    content: none !important;
+/* Make the navigation boxes larger */
+.swiper-button-next,
+.swiper-button-prev {
+    width: 40px;
+    height: 40px;
 }
 
-/* Draw our own arrows */
-.swiper-button-next::before,
-.swiper-button-prev::before {
-    content: "";
-    width: 9px;
-    height: 9px;
-    border: solid var(--main-accent-color);
-    border-width: 2px 2px 0 0;
-}
-
-.swiper-button-next::before {
-    transform: rotate(45deg);
-}
-
-.swiper-button-prev::before {
-    transform: rotate(-135deg);
+.swiper-button-next .swiper-navigation-icon,
+.swiper-button-prev .swiper-navigation-icon {
+    width: 14px !important;
+    height: 24px !important;
 }
 
 /* Arrow hover effect */
 .swiper-button-next:hover,
 .swiper-button-prev:hover {
-    background-color: #151515;
+    box-shadow: 0 0 6px #080f0fb0;
+    transition: box-shadow 0.3s ease;
 }
 
 /* Pagination background */
 .swiper-pagination {
-    background-color: #000000;
+    background-color: #080f0f;
     width: auto !important;
     padding: 10px 18px;
     border-radius: 7px 7px 0 0;
@@ -422,19 +397,21 @@ sure it stays hidden until a visitor clicks on a project. */
     opacity: 0.25;
 }
 
+/* Bullet hover effect */
+.swiper-pagination-bullet:not(.swiper-pagination-bullet-active):hover {
+    opacity: 0.7;
+}
+
+/* Smooth hover transition */
+.swiper-pagination-bullet {
+    transition: opacity 0.3s ease;
+}
+
 .swiper-pagination-bullet-active {
     background: var(--main-accent-color);
     opacity: 1;
     box-shadow: 0 0 6px var(--main-accent-color);
 }
-
-/* Position arrows halfway up the carousel */
-/* .swiper-button-next,
-.swiper-button-prev {
-    top: 50%;
-    margin-top: 0;
-    transform: translateY(-50%);
-} */
 
 /* Position pagination flush with the bottom of the carousel */
 .swiper-pagination {
@@ -445,9 +422,3 @@ sure it stays hidden until a visitor clicks on a project. */
     transform: translateX(-50%);
 }
 
-.swiper-button-next::after,
-.swiper-button-prev::after {
-    display: none !important;
-    visibility: hidden !important;
-    opacity: 0 !important;
-}
