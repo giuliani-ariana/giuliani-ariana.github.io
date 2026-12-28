@@ -78,10 +78,10 @@
     overflow: hidden;
     box-sizing: border-box;
     filter:
-        drop-shadow(1px 0 0 white)
-        drop-shadow(-0.5px 0 0 white)
-        drop-shadow(0 1px 0 white)
-        drop-shadow(0 -0.5px 0 white);
+        drop-shadow(2px 0 0 white)
+        drop-shadow(-1px 0 0 white)
+        drop-shadow(0 2px 0 white)
+        drop-shadow(0 -1px 0 white);
 }
 
 .project-thumbnail img {
@@ -89,7 +89,15 @@
     height: 100%;
     object-fit: cover;
     display: block;
-    margin-top: 1vw;
+}
+
+/* Makes the photo border neon cyan when hovered. */
+.project-thumbnail:hover {
+    filter:    
+        drop-shadow(2px 0 0 var(--main-accent-color))
+        drop-shadow(-1px 0 0 var(--main-accent-color))
+        drop-shadow(0 2px 0 var(--main-accent-color))
+        drop-shadow(0 -1px 0 var(--main-accent-color))
 }
 
 /* Project title style. */
