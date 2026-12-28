@@ -6,7 +6,7 @@
 const projects = [
     {
         id: 1,
-        title: "My First Project",
+        title: "My First Project, Long Project Title",
         category: "Game Design",
         thumbnail: "images/galleryImages/test-thumbnail-1.png",
         images: [
@@ -59,7 +59,7 @@ const projects = [
         id: 5,
         title: "My New Project",
         category: "Graphic Design",
-        thumbnail: "images/galleryImages/test-thumbnail-6.png",
+        thumbnail: "images/galleryImages/test-thumbnail-5.png",
         images: [
             "images/galleryImages/test-image-5.jpg"
         ],
@@ -97,9 +97,9 @@ function DisplayProjects(projectList) {
         // Adds information from the 'project' object to the card.
         // End date is sliced, so only the last four numbers (the year) is visible.
         card.innerHTML = `
-            <h3 class="project-title">${project.title}</h3>
             <div class="project-thumbnail">
                 <img src="${project.thumbnail}" alt="${project.title}">
+                <h3 class="project-title">${project.title}</h3>
             </div>
             <div class="project-info">
                 <p class="project-category">${project.category}</p>
@@ -237,7 +237,6 @@ function OpenProject(projectId) {
     // The carousel has previous and next buttons, and the dots on the bottom (called 'pagination').
     projectContent.innerHTML = `
         <h2>${selectedProject.title}</h2>
-        <p>${selectedProject.description}</p>
 
         <div class="swiper">
             <div class="swiper-wrapper">
@@ -248,7 +247,9 @@ function OpenProject(projectId) {
             <div class="swiper-button-next"></div>
 
             <div class="swiper-pagination"></div>
+
         </div>
+        <p>${selectedProject.description}</p>
     `;
 
     // Creates a new Swiper carousel for the div with the class "swiper".

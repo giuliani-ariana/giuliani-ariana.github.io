@@ -71,7 +71,7 @@
     cursor: pointer;
 }
 
-/* Thumbnail images, including white outline. */
+/* Thumbnail images positioning and styling, including white outline. */
 .project-thumbnail {
     width: 100%;
     aspect-ratio: 1 / 1;
@@ -82,6 +82,8 @@
         drop-shadow(-1px 0 0 white)
         drop-shadow(0 2px 0 white)
         drop-shadow(0 -1px 0 white);
+
+    transition: filter 0.3s ease;
 }
 
 .project-thumbnail img {
@@ -100,13 +102,29 @@
         drop-shadow(0 -1px 0 var(--main-accent-color))
 }
 
-/* Project title style. */
-.project-card h3 {
+/* Changes the title to be cyan when the card is hovered. */
+.project-card:hover .project-title {
+    color: var(--main-accent-color);
+}
+
+/* Transition for the title color change. */
+.project-title {
+    transition: color 0.3s ease;
+}
+
+ /* Positioning the project thumbnail text, and styling it. */
+.project-thumbnail h3 {
+    position: absolute;
+    top: 50px;
+    left: 15px;
+    right: 15px;
+
     color: white;
     font-weight: bold;
-    margin: 20px 0 10px;
-    font-size: clamp(1rem, 1.8vw, 4rem);
-    text-align: center;
+    margin: 0;
+    font-size: clamp(1rem, 2vw, 6rem);
+    line-height: 1.3;
+    text-align: left;
     font-family: "Poppins", "Verdana", sans-serif;
 }
 
