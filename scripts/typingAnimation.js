@@ -25,6 +25,7 @@ if (reducedMotion == false) {
             document.querySelector(".typed-cursor").style.display = "none";
 
             const lastName = new Typed("#last-name", {
+                startDelay: 100,
                 strings: ["giuliani"],
                 typeSpeed: 100,
                 showCursor: true,

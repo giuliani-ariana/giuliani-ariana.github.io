@@ -24,8 +24,8 @@ function ObserveElements() {
         });
     }, {
 
-        // Visibility threshold, this animation will trigger when 20% of the element is visible.
-        threshold: 0.2
+        // Visibility threshold, this animation will trigger when 10% of the element is visible.
+        threshold: 0.1
     });
 
     // Uses jQuery to find every element with the fade-animation class and loops through them.

@@ -21,9 +21,12 @@
 <!-- Linking to the CSS files -->
 <link rel="stylesheet" href="stylesheets/stylesheet.css">
 <link rel="stylesheet" href="stylesheets/contactForm.css">
-<link rel="stylesheet" href="stylesheets/gallery.css">
+
 <!-- Stylesheet for Swiper library (allows for image carousel for project gallery expanded view). -->
 <link rel="stylesheet" href="stylesheets/swiper-bundle.min.css">
+
+<!-- Linking to my gallery CSS file. Must be after the Swiper default CSS style to be able to override it. -->
+<link rel="stylesheet" href="stylesheets/gallery.css">
 
 <!-- Linking to the JavaScript files -->
 <!-- Putting this file at the bottom of the page means that all visual assets will be loaded before the JavaScript,
@@ -282,7 +285,7 @@
 				<button id="close-project">Back to Projects</button>
 			</div>
 
-			<!-- Project title, description and image -->
+			<!-- Project title, description and image carousel -->
 			<div id="project-content"></div>
 
 		</div>

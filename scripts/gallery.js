@@ -9,7 +9,11 @@ const projects = [
         title: "My First Project",
         category: "Game Design",
         thumbnail: "images/galleryImages/test-thumbnail-1.png",
-        image: "images/galleryImages/test-image-1.jpg",
+        images: [
+            "images/galleryImages/test-image-1.jpg",
+            "images/galleryImages/test-image-2.jpg",
+            "images/galleryImages/test-image-3.jpg"
+        ],
         description: "A description of my project.",
         startDate: "2026-01-15",
         endDate: "2026-03-20"
@@ -19,7 +23,10 @@ const projects = [
         title: "My Second Project",
         category: "User Interface",
         thumbnail: "images/galleryImages/test-thumbnail-2.png",
-        image: "images/galleryImages/test-image-2.jpg",
+        images: [
+            "images/galleryImages/test-image-1.jpg",
+            "images/galleryImages/test-image-1.jpg",
+        ],
         description: "Another project description.",
         startDate: "2025-04-01",
         endDate: "2025-05-15"
@@ -29,7 +36,9 @@ const projects = [
         title: "My Third Project",
         category: "Graphic Design",
         thumbnail: "images/galleryImages/test-thumbnail-3.png",
-        image: "images/galleryImages/test-image-3.jpg",
+        images: [
+            "images/galleryImages/test-image-3.jpg"
+        ],
         description: "A description of my project.",
         startDate: "2024-01-15",
         endDate: "2024-03-20"
@@ -39,7 +48,9 @@ const projects = [
         title: "My Fourth Project",
         category: "Web Design",
         thumbnail: "images/galleryImages/test-thumbnail-4.png",
-        image: "images/galleryImages/test-image-4.webp",
+        images: [
+            "images/galleryImages/test-image-4.webp"
+        ],
         description: "A description of my project.",
         startDate: "2026-01-15",
         endDate: "2026-03-20"
@@ -49,7 +60,9 @@ const projects = [
         title: "My Fifth Project",
         category: "Graphic Design",
         thumbnail: "images/galleryImages/test-thumbnail-5.png",
-        image: "images/galleryImages/test-image-5.jpg",
+        images: [
+            "images/galleryImages/test-image-5.jpg"
+        ],
         description: "A description of my project.",
         startDate: "2026-01-15",
         endDate: "2026-03-20"
@@ -107,6 +120,10 @@ function DisplayProjects(projectList) {
 
         // Add the new card to the gallery.
         gallery.appendChild(card);
+
+        // Makes it so the newly created cards are observed, which is required for 'fadeAnimation' to work.
+        // Otherwise, if they are not observed, the cards do not show up when filters are selected.
+        ObserveElements();
 
     }
 }
@@ -189,6 +206,22 @@ function OpenProject(projectId) {
         }
     }
 
+    // Creates a variable called slides which is an empty string; this will be used later to make the image carousel.
+    let slides = "";
+
+    // For loop that repeats for each image in the image array of the selected project.
+    for (let i = 0; i < selectedProject.images.length; i++) {
+
+        // Adds to the 'slides' variable using the += operator to append.
+        // Creates a div element with the class 'swiper-slide', which will tell Swiper that it is an individual carousel slide,
+        // and adds the image to the div.
+        slides += `
+            <div class="swiper-slide">
+                <img src="${selectedProject.images[i]}" alt="${selectedProject.title}">
+            </div>
+        `;
+    }
+
     // Finds the HTML elements where project information will be inserted.
     const projectInfo = document.getElementById("project-info");
     const projectContent = document.getElementById("project-content");
@@ -199,12 +232,40 @@ function OpenProject(projectId) {
         <p class="project-date">${selectedProject.startDate.slice(0, 4)} - ${selectedProject.endDate.slice(0, 4)}</p>
     `;
 
-    // Adds the title, description, and project image.
+    // Adds the title, description, and project images.
+    // It adds the image carousel using the Swiper library, using the string declared above.
+    // The carousel has previous and next buttons, and the dots on the bottom (called 'pagination').
     projectContent.innerHTML = `
         <h2>${selectedProject.title}</h2>
         <p>${selectedProject.description}</p>
-        <img src="${selectedProject.image}" alt="${selectedProject.title}">
+
+        <div class="swiper">
+            <div class="swiper-wrapper">
+                ${slides}
+            </div>
+
+            <div class="swiper-button-prev"></div>
+            <div class="swiper-button-next"></div>
+
+            <div class="swiper-pagination"></div>
+        </div>
     `;
+
+    // Creates a new Swiper carousel for the div with the class "swiper".
+    // It will loop from the last image back to the first.
+    const swiper = new Swiper(".swiper", {
+        loop: true,
+
+        navigation: {
+            nextEl: ".swiper-button-next",
+            prevEl: ".swiper-button-prev"
+        },
+
+        pagination: {
+            el: ".swiper-pagination",
+            clickable: true
+        }
+    });
 
     // Hides the gallery, shows the expanded view.
     gallery.hidden = true;
@@ -212,7 +273,7 @@ function OpenProject(projectId) {
     // For the selected element's expanded view, removes the 'hidden'attribute
     // (making it visible), hides it using 'hide' so that the animation can reveal
     // it, and fades it in.
-    $("#expanded-view").removeAttr("hidden").hide().fadeIn(200);
+    $("#expanded-view").removeAttr("hidden").hide().fadeIn(250);
 }
 
 /*================================================================
@@ -224,7 +285,7 @@ function CloseProject() {
 
     // Selects the HTML element with the ID 'expanded-view' using jQuery,
     // fades the element out, and calls a function after the fade out finishes.
-    $("#expanded-view").fadeOut(200, function() {
+    $("#expanded-view").fadeOut(250, function() {
 
         // Selects the expanded view element with 'this' and using jQuery, adds
         // the 'hidden' attribute (hides the expanded view element essentially).
@@ -241,6 +302,20 @@ const closeButton = document.getElementById("close-project");
 // When the close project button is clicked, runs the 'CloseProject()' function.
 closeButton.addEventListener("click", function() {
     CloseProject();
+});
+
+// In expanded view, if the user clicks outside of the card, it closes the project.
+// This works because 'expanded view' actually refers to the whole expanded view area
+// (the whole screen when expanded view is open), and inside of the card counts as 'project details',
+// not 'expanded view', thus clicking inside the card doesn't close it.
+$("#expanded-view").on("click", function(event) {
+
+    // Checks the target of the click. If it is the expanded view area also known as the whole screen
+    // other than the card (which is project details), it runs the function CloseProject() and closes
+    // the card.
+    if (event.target === this) {
+        CloseProject();
+    }
 });
 
 // Display all projects whenever the page reloads.
