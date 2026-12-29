@@ -15,7 +15,7 @@ const projects = [
             "images/galleryImages/test-image-3.jpg"
         ],
         description: "A description of my project.",
-        startDate: "2026-01-15",
+        startDate: "2022-01-15",
         endDate: "2026-03-20"
     },
     {
@@ -317,6 +317,15 @@ $("#expanded-view").on("click", function(event) {
     if (event.target === this) {
         CloseProject();
     }
+});
+
+// Sort projects by end date, from newest to oldest. Now when they are displayed, they will be sorted by date.
+// .sort() is a built in JavaScript method for arrays that sorts elements. We are sorting the 'Projects' object,
+// so it will rearrange the actual 'Projects' object. The line within the function converts the date strings
+// into date objects, and it subtracts two end dates of two different projects to compare them. This tells .sort()
+// which should come first. Putting 'b' before 'a' makes it sorted from newest to oldest.
+projects.sort(function(a, b) {
+    return new Date(b.endDate) - new Date(a.endDate);
 });
 
 // Display all projects whenever the page reloads.
