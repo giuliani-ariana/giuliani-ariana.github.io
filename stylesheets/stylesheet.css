@@ -222,15 +222,41 @@ a.navigation:hover {
 .skull-logo {
     width: 3.5vw;
     margin-right: 1.5vw;
-    /* position: relative;
-    display: inline-block; */
 }
 
 .skull-logo img {
-    /* display: block; */
     width: 100%;
     height: auto;
 }
+
+
+/* Positioning the skull images on top of each other */
+.skull-logo a {
+    display: grid;
+}
+
+.skull-logo picture {
+    grid-area: 1 / 1;
+}
+
+/* Placing the cyan skull under the white skull */
+.skull-logo .skull-cyan {
+    opacity: 1;
+    z-index: 1;
+}
+
+/* Fade out the white skull when hovered */
+.skull-logo .skull-white {
+    opacity: 1;
+    z-index: 2;
+    transition: opacity 0.3s ease;
+}
+
+.skull-logo a:hover .skull-white {
+    opacity: 0;
+}
+
+
 
 /* Navigation menu */
 nav {
