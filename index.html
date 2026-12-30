@@ -1,188 +1,109 @@
 
 <html lang="en">
 <head>
-<meta charset="UTF-8">
 
-<!-- ATTRIBUTIONS -->
-<!-- This website uses the jQuery library to improve elements and simplify code. -->
-<!-- This website uses the Swiper library to assist with making a carousel of images in the gallery expanded view. -->
-<!-- This website uses the Typed.js library for the animation of the name being typed. -->
+	<!--================================================================
+		ATTRIBUTIONS
+	=================================================================-->
 
-<!-- Viewport meta tag (tells mobile browsers to scale your website to the actual screen width, this allows for a mobile mode). -->
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<!-- This website uses the jQuery library to improve elements and simplify code. -->
+	<!-- This website uses the Swiper library to assist with making a carousel of images in the gallery expanded view. -->
+	<!-- This website uses the Typed.js library for the animation of the name being typed. -->
+	<!-- This website uses the Marked.js library to parse the markdown text for the resume. -->
+	<!-- This website uses the DOMPurify to sanitize the HTML for the resume (it helps prevent unsafe HTML or scripts from being inserted into the page). -->
+	<!-- Images in the portfolio are made by me! -->
 
-<!-- Title of my webpage (this is what shows up when you hover over the tab). -->
-<title>Ariana Giuliani | Graphic Designer</title>
+	<!--================================================================
+		SETUP
+	=================================================================-->
 
-<!-- Icon for my webpage (small icon on the tab). -->
-<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
-<link rel="alternate icon" href="images/favicon.png" type="image/png">
+	<!-- Title of my webpage (this is what shows up when you hover over the tab). -->
+	<title>Ariana Giuliani | Graphic Designer</title>
 
-<!-- Linking to the CSS files -->
-<link rel="stylesheet" href="stylesheets/stylesheet.css">
-<link rel="stylesheet" href="stylesheets/contactForm.css">
+	<!-- Icon for my webpage (small icon on the tab). -->
+	<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+	<link rel="alternate icon" href="images/favicon.png" type="image/png">
 
-<!-- Stylesheet for Swiper library (allows for image carousel for project gallery expanded view). -->
-<link rel="stylesheet" href="stylesheets/swiper-bundle.min.css">
+	<!-- Tag that tells browsers how to display characters. -->
+	<meta charset="UTF-8">
+	
+	<!-- Viewport meta tag (tells mobile browsers to scale your website to the actual screen width, this allows for a mobile mode). -->
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<!-- Linking to my gallery CSS file. Must be after the Swiper default CSS style to be able to override it. -->
-<link rel="stylesheet" href="stylesheets/gallery.css">
+	<!--================================================================
+		STYLESHEETS
+	=================================================================-->
 
-<!-- Linking to the JavaScript files -->
-<!-- Putting this file at the bottom of the page means that all visual assets will be loaded before the JavaScript,
- which is necessary as the JavaScript needs certain visual elements to be loaded before it is called.
- You can also link to JavaScript files at the start of a page, if it says 'defer' after the link. This will force
- it to wait until all of the HTML is done loading. -->
+	<!-- Linking to the CSS files -->
+	<link rel="stylesheet" href="stylesheets/stylesheet.css">
+	<link rel="stylesheet" href="stylesheets/resume.css">
+	<link rel="stylesheet" href="stylesheets/contactForm.css">
 
- <!-- jQuery library. -->
-<script src="scripts/jquery.js" defer></script>
+	<!-- Stylesheet for Swiper library (allows for image carousel for project gallery expanded view). -->
+	<link rel="stylesheet" href="stylesheets/swiper-bundle.min.css">
 
-<!-- Swiper library. -->
-<script src="scripts/swiper-bundle.min.js" defer></script>
+	<!-- Linking to my gallery CSS file. Must be after the Swiper default CSS style to be able to override it. -->
+	<link rel="stylesheet" href="stylesheets/gallery.css">
 
-<!-- Typed.js library. -->
-<script src="scripts/typed.umd.js" defer></script>
+	<!--================================================================
+		JAVASCRIPT
+	=================================================================-->
 
-<!-- Typing animation JavaScript. -->
-<script src="scripts/typingAnimation.js" defer></script>
+	<!-- Putting this file at the bottom of the page means that all visual assets will be loaded before the JavaScript,
+	which is necessary as the JavaScript needs certain visual elements to be loaded before it is called.
+	You can also link to JavaScript files at the start of a page, if it says 'defer' after the link. This will force
+	it to wait until all of the HTML is done loading. -->
+	
+	<!-- jQuery library. -->
+	<script src="scripts/jquery.js" defer></script>
 
-<!-- Fade-in scrolling animations JavaScript. -->
-<script src="scripts/fadeAnimation.js" defer></script>
+	<!-- Swiper library. -->
+	<script src="scripts/swiper-bundle.min.js" defer></script>
 
-<!-- Gallery JavaScript. -->
-<script src="scripts/gallery.js" defer></script>
+	<!-- Typed.js library. -->
+	<script src="scripts/typed.umd.js" defer></script>
 
-<!-- Contact form section JavaScript. -->
-<script type="module" src="scripts/contactForm.js"></script>
+	<!-- Adds Marked.js library, a JavaScript markdown parser. -->
+	<script src="scripts/marked.umd.js" defer></script>
 
-<!-- Installing the font JetBrains Mono (main font). -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap" rel="stylesheet">
+	<!-- Adds DOMPurify library, a HTML sanitizer. -->
+	<script src="scripts/purify.min.js" defer></script>
 
-<!-- Installing the font Roboto Mono (fallback font). -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap" rel="stylesheet">
+	<!-- Typing animation JavaScript. -->
+	<script src="scripts/typingAnimation.js" defer></script>
 
-<!-- Installing the font Poppins (navigation menu font). -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+	<!-- Fade-in scrolling animations JavaScript. -->
+	<script src="scripts/fadeAnimation.js" defer></script>
 
-<script>window.addEventListener('message', function(event) { 
-					if( !event.data ) {
-						return;
-					}
+	<!-- Resume section JavaScript. -->
+	<script src="scripts/resume.js" defer></script>
 
-					let params;
-					try {
-						params = JSON.parse( event.data );
-					}
-					catch {
-						return;
-					}
-					if( !params.subject || params.subject !== 'lti.frameResize' ) {
-						return;
-					}
+	<!-- Gallery JavaScript. -->
+	<script src="scripts/gallery.js" defer></script>
 
-					const MAX_FRAME_HEIGHT = 10000;
-					if( !params.height || params.height < 1 || params.height > MAX_FRAME_HEIGHT ) {
-						console.warn( 'Invalid height value received, aborting' );
-						return;
-					}
-					const el = document.getElementsByTagName( 'iframe' );
-					for ( let i=0; i < el.length; i++ ) {
-						if( el[i].contentWindow === event.source ) {
-							el[i].style.height = params.height + 'px';
+	<!-- Contact form section JavaScript. -->
+	<script type="module" src="scripts/contactForm.js"></script>
 
-							console.info( 'Setting iFrame height to ' + params.height );
+	<!--================================================================
+		FONTS
+	=================================================================-->
 
-							if( el[i].getAttribute('lockwidth') !== 'true'){
-								el[i].style.width = '100%';
-								console.info( 'Setting iFrame width to 100%' );
-							}
-						}
-					}
-				});</script><script src="/d2l/common/iframe/iframe-client.js?v=20.26.5.22925"></script><script src="https://s.brightspace.com/lib/bsi/2026.5.295/unbundled/embeds.js" type="module"></script><script>document.addEventListener('DOMContentLoaded', function() {
-					window.D2L.EmbedRenderer.renderEmbeds(document.body);
-				});</script><script src="https://s.brightspace.com/lib/bsi/2026.5.295/unbundled/mathjax.js" type="module"></script><script>document.addEventListener('DOMContentLoaded', function() {
-					if (document.querySelector('math, .d2l-element, .d2l-cplus-layout') || /\$\$|\\\(|\\\[|\\begin{|\\ref{|\\eqref{/.test(document.body.innerHTML)) {
-						document.querySelectorAll('mspace[linebreak="newline"]').forEach(elm => {
-							elm.setAttribute('style', 'display: block; height: 0.5rem;');
-						});
+	<!-- Installing the font JetBrains Mono (main font). -->
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap" rel="stylesheet">
 
-						document.querySelectorAll('math mmultiscripts > none').forEach(elm => {
-							const mrow = document.createElementNS('http://www.w3.org/1998/Math/MathML', 'mrow');
-							elm.replaceWith(mrow);
-						});
+	<!-- Installing the font Roboto Mono (fallback font). -->
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap" rel="stylesheet">
 
-						window.D2L.MathJax.loadMathJax({
-							outputScale: 1,
-							renderLatex: false,
-							enableMML3Support: false
-						});
-					}
-				});</script><script src="https://s.brightspace.com/lib/bsi/2026.5.295/unbundled/prism.js" type="module"></script><script>document.addEventListener('DOMContentLoaded', function() {
-					document.querySelectorAll('.d2l-code').forEach(code => {
-						window.D2L.Prism.formatCodeElement(code, true);
-					});
-				});</script><script>
-					if (window.frameElement !== null && !document.documentElement.hasAttribute('data-oslo')) {
-						const osloSettings = {"batch":"/d2l/api/oslo/batch?languageId=13","collection":"/d2l/api/oslo/collection?languageId=13","version":"W/\"20.26.5.22925.639099676320089905\""};
-						document.documentElement.setAttribute('data-oslo', JSON.stringify(osloSettings));
-					}
-				</script><script src="https://s.brightspace.com/lib/bsi/2026.5.295/unbundled/creator.js" type="module"></script><script>document.addEventListener('DOMContentLoaded', async () => {
-					const activities = [];
-					const practices = [];
-					const allPractices = document.querySelectorAll('.d2l-practice');
-					const elements = document.querySelectorAll('.d2l-element');
-					let layouts = [...document.querySelectorAll('.d2l-cplus-layout')];
-					const tables = document.querySelectorAll('table');
-					const contentStylerStyleLinks = document.querySelectorAll('head > link[href="https://templates.lcs.brightspace.com/lib/assets/css/styles.min.css"]');
-					const contentStylerOverides = document.querySelectorAll('head > link[href^="/d2l/le/contentstyler/"][data-override="override"]');
+	<!-- Installing the font Poppins (navigation menu font). -->
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
 
-					layouts = layouts.filter((layout) => layout.closest('.d2l-element.mceNonEditable') === null);
-
-					for (const practice of allPractices) {
-						const activityContainer = practice.hasAttribute('data-d2l-activity-href');
-						if (activityContainer) {
-							activities.push(practice);
-						}
-						else {
-							practices.push(practice);
-						}
-					}
-
-					if (layouts.length > 0) {
-						window.D2L.Creator.convertLayouts(layouts);
-					}
-					if (elements.length > 0) {
-						window.D2L.Creator.convertElements(elements, 22538, '/content/enforced/22538-co_COMP266_R4/');
-					}
-					if (activities.length > 0) {
-						window.D2L.Creator.convertPracticeActivities(activities, 22538, '/content/enforced/22538-co_COMP266_R4/');
-					}
-					if (practices.length > 0) {
-						window.D2L.Creator.convertPractices(practices, 22538, '/content/enforced/22538-co_COMP266_R4/');
-					}
-					if (contentStylerStyleLinks.length > 0 && contentStylerOverides.length > 0 && tables.length > 0) {
-						window.D2L.Creator.wrapTables(tables);
-					}
-				});</script><script>function lti_launch( vars, target ) {
-					var query = '';
-					var new_tab = false;
-
-					for(var key in vars) {
-						if(query.length == 0) {
-							query += '?' + key + '=' + encodeURIComponent(vars[key]);
-						}
-						else {
-							query += '&' + key + '=' + encodeURIComponent(vars[key]);
-						}
-					}
-
-					var url = '/d2l/customization/pearsonlti/22538/Launch' + query;(target == '_blank') ? window.open( url, '_blank' ) : location.replace( url );}</script></head>
+</head>
 
 <body>
 
@@ -206,6 +127,7 @@
 		<a class="navigation" href="">Home</a>
 		<a class="navigation" href="#about">About</a>
 		<a class="navigation" href="#projects">Projects</a>
+		<a class="navigation" href="#resume">Resume</a>
 		<a class="navigation" href="#contact">Contact</a>
 	</div>
 </nav>
@@ -290,6 +212,22 @@
 
 		</div>
 	</div>
+</section>
+
+<!--================================================================
+    RESUME
+=================================================================-->
+
+<section class="resume" id="resume">
+	<h2 class="fade-animation">Resume</h2>
+
+	<div class="resume-box">
+		<!-- aria-live="polite" tells screen readers to read resume content once they are done what they are currently reading. -->
+		<!-- aria-busy="true" tells screen readers that the element is currently loading. -->
+        <div id="resume-content" aria-live="polite" aria-busy="true">
+            <p>Please enable JavaScript to view resume.</p>
+        </div>
+    </div>
 </section>
 
 <!--================================================================
@@ -378,7 +316,7 @@
       <section class="modal__body">
         <div class="body__backdrop">
           <div class="backdrop">
-            <div class="version">v001.e1349837856</div>
+            <div class="version">v001.e5127806413</div>
             <div class="corner"></div>
           </div>
         </div>
@@ -432,8 +370,8 @@
 <!-- Footer, contains the website author name and date this page was last modified. -->
 <section class="footer" id="footer">
 	<div class="footer-box">
-		<small>Website created by Ariana Giuliani</small><br>
-		<small>Last modified: <span class="italic">2026-07-02</span></small><br>
+		<small>Website designed and coded by Ariana Giuliani</small><br>
+		<small>Last modified: <span class="italic">2026-12-28</span></small><br>
 		<small>This page is hosted on <a class="rising-highlight" href="https://pages.github.com" target="_blank" title="GitHub Pages Link">GitHub Pages</a></small>
 		<br><small><a class="subtle-link" href="test.html" title="Test website page">V5.12.413.09</a></small>
 	</div>

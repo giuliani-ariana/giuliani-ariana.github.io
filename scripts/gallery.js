@@ -10,9 +10,9 @@ const projects = [
         category: "Game Design",
         thumbnail: "images/galleryImages/test-thumbnail-1.png",
         images: [
-            "images/galleryImages/test-image-1.jpg",
-            "images/galleryImages/test-image-2.jpg",
-            "images/galleryImages/test-image-3.jpg"
+            "images/galleryImages/test-image-1.png",
+            "images/galleryImages/test-image-2.png",
+            "images/galleryImages/test-image-3.png"
         ],
         description: "A description of my project.",
         startDate: "2022-01-15",
@@ -24,8 +24,8 @@ const projects = [
         category: "User Interface",
         thumbnail: "images/galleryImages/test-thumbnail-2.png",
         images: [
-            "images/galleryImages/test-image-1.jpg",
-            "images/galleryImages/test-image-1.jpg",
+            "images/galleryImages/test-image-1.png",
+            "images/galleryImages/test-image-1.png",
         ],
         description: "Another project description.",
         startDate: "2025-04-01",
@@ -37,7 +37,7 @@ const projects = [
         category: "Graphic Design",
         thumbnail: "images/galleryImages/test-thumbnail-3.png",
         images: [
-            "images/galleryImages/test-image-3.jpg"
+            "images/galleryImages/test-image-3.png"
         ],
         description: "A description of my project.",
         startDate: "2024-01-15",
@@ -49,7 +49,7 @@ const projects = [
         category: "Web Design",
         thumbnail: "images/galleryImages/test-thumbnail-4.png",
         images: [
-            "images/galleryImages/test-image-4.webp"
+            "images/galleryImages/test-image-2.png"
         ],
         description: "A description of my project.",
         startDate: "2026-01-15",
@@ -61,7 +61,7 @@ const projects = [
         category: "Graphic Design",
         thumbnail: "images/galleryImages/test-thumbnail-5.png",
         images: [
-            "images/galleryImages/test-image-5.jpg"
+            "images/galleryImages/test-image-2.png"
         ],
         description: "A description of my project.",
         startDate: "2026-01-15",
@@ -265,6 +265,11 @@ function OpenProject(projectId) {
         pagination: {
             el: ".swiper-pagination",
             clickable: true
+        },
+
+        a11y: {
+            prevSlideMessage: "View previous project image",
+            nextSlideMessage: "View next project image"
         }
     });
 

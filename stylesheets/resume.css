@@ -1,0 +1,110 @@
+
+/*================================================================
+    VARIABLES 
+================================================================*/
+
+/* Declaring color variables. This makes it easy to change colors in the future, and also easier to read the code. */
+:root {
+  --main-bg-color: #060606;
+  --main-text-color: #ffffff;
+  --main-accent-color: #00ffff;
+  --light-accent-color: #c7ffff;
+  --dark-accent-color: #00adad;
+  --darker-accent-color: #017878;
+  --darkest-accent-color: #006161;
+  --x-dark-accent-color: #004d4d;
+  --xx-dark-accent-color: #003030;
+}
+
+/*================================================================
+    STYLING
+================================================================*/
+
+/* Adjusting the spacing below the resume heading (it is affected by stylesheet.css). */
+.resume h2 {
+    margin-bottom: -5vw;
+}
+
+/* Styling for the resume content. */
+#resume-content {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 60px 40px;
+    color: var(--main-text-color);
+    font-family: "JetBrains Mono", monospace;
+}
+
+/* Resume section headings. */
+#resume-content h2 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--main-accent-color);
+    margin-top: 60px;
+    margin-bottom: 25px;
+    margin-left: 0;
+    margin-right: 0;
+    text-transform: uppercase;
+}
+
+/* Resume subsection headings. */
+#resume-content h3 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--main-text-color);
+    margin-top: 60px;
+    margin-bottom: 50px;
+}
+
+/* Resume paragraphs. */
+#resume-content p {
+    color: var(--main-text-color);
+    font-size: 0.95rem;
+    line-height: 1.8;
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+/* University and employer details. */
+#resume-content h3 + p {
+    color: #00D6D6;
+}
+
+/* Resume lists. */
+#resume-content ul:not(:nth-of-type(1)):not(:nth-of-type(2)) {
+    padding-left: 20px;
+    margin-top: 10px;
+    margin-bottom: 30px;
+}
+
+/* Resume list items. */
+#resume-content li {
+    font-size: 1rem;
+    line-height: 1.8;
+}
+
+/*================================================================
+    SKILL TAGS
+================================================================*/
+
+/* Displaying the skills as tags instead of a bullet list. */
+#resume-content h2:nth-of-type(1) + ul,
+#resume-content h2:nth-of-type(2) + ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    list-style: none;
+    padding: 0;
+    margin-bottom: 3vw;
+}
+
+/* Styling skill tag with a cyan border and rounded corners. */
+#resume-content h2:nth-of-type(1) + ul li,
+#resume-content h2:nth-of-type(2) + ul li {
+    color: var(--main-accent-color);
+    border: 1px solid var(--darker-accent-color);
+    border-radius: 8px;
+    padding: 7px 12px;
+    font-size: 0.85rem;
+}
+
