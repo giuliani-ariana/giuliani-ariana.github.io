@@ -112,7 +112,7 @@ async function LoadResume() {
     } catch (error) {
         // This displays the error in the browser's console, along with the error details.
         console.error("Unable to load resume:", error);
-        // If the error above is caught, then the resume section will display the text below.
+        // The resume section will display the text below.
         resumeContent.textContent = "Sorry, the resume couldn't be loaded. Please try again later.";
         // Sets the ARIA attribute to false, essentially telling screen readers that this section is done loading.
         resumeContent.setAttribute("aria-busy", "false");
